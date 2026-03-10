@@ -1,0 +1,51 @@
+<ion-content class="bank-bg">
+
+  <div class="login-container">
+
+    <!-- Logo / Nombre -->
+    <div class="logo-area">
+      <h1>MoneyWise</h1>
+      <p>Controla tus finanzas</p>
+    </div>
+
+    <!-- Card Login -->
+    <ion-card class="login-card">
+
+      <ion-card-content>
+
+        <ion-item lines="none">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input
+            type="email"
+            placeholder="Correo electrónico"
+            [(ngModel)]="email">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input
+            type="password"
+            placeholder="Contraseña"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <ion-button expand="block" class="login-btn" (click)="login()">
+          Iniciar sesión
+        </ion-button>
+
+        <div class="register-link">
+          <p>¿No tienes cuenta?</p>
+          <ion-button fill="clear" routerLink="/register">
+            Crear cuenta
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

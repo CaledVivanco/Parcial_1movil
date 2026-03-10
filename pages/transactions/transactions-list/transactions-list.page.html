@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>MoneyWise</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+->
+
+  <ion-card class="balance-card">
+
+    <ion-card-header>
+      <ion-card-subtitle>Balance total</ion-card-subtitle>
+      <ion-card-title>${{getBalance()}}</ion-card-title>
+    </ion-card-header>
+
+  </ion-card>
+
+
+
+  <div *ngIf="transactions.length === 0" class="empty">
+
+    <ion-icon name="wallet-outline"></ion-icon>
+    <p>No hay transacciones todavía</p>
+
+  </div>
+
+ 
+
+  <ion-list>
+
+    <ion-item *ngFor="let t of transactions">
+
+      <ion-avatar slot="start">
+
+        <ion-icon
+        [name]="t.type === 'income' ? 'arrow-up' : 'arrow-down'"
+        [color]="t.type === 'income' ? 'success' : 'danger'">
+        </ion-icon>
+
+      </ion-avatar>
+
+      <ion-label>
+
+        <h2>{{t.category}}</h2>
+        <p>{{t.date}}</p>
+
+      </ion-label>
+
+      <h3
+      [style.color]="t.type === 'income' ? 'green' : 'red'">
+
+      {{t.type === 'income' ? '+' : '-'}} {{t.amount}}
+
+      </h3>
+
+      <ion-button
+      fill="clear"
+      color="danger"
+      (click)="deleteTransaction(t.id)">
+
+      <ion-icon name="trash"></ion-icon>
+
+      </ion-button>
+
+    </ion-item>
+    <ion-button expand="block" routerLink="/dashboard">
+  Volver a MoneyWise
+</ion-button>
+
+  </ion-list>
+
+  
+
+</ion-content>

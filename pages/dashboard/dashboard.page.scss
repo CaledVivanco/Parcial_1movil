@@ -1,0 +1,27 @@
+.balance-card {
+  margin: 20px;
+  text-align: center;
+}
+
+.balance-card ion-card-title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.action-card {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.action-card:hover {
+  transform: scale(1.05);
+}
+
+.action-card ion-icon {
+  font-size: 40px;
+}
+
+.action-card p {
+  margin-top: 10px;
+  font-weight: 500;
+}
